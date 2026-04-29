@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK FORCE 141</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+nav {
+  background-size: cover;
+  background-image: url("task_141_wallpaper.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  padding: 3px 0;
+}
+
+/* Alguito de transparencia */
+nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+        ul {
+  list-style-type: none;
+  margin: 15px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; 
+        }
+
+        ul img {
+  max-width: 500px;
+  height: auto;
+  display: inline-block;
+  filter:  drop-shadow(0 3px 6px rgb(0, 0, 0));
+        }
+
+.buttons-container {
+  display: flex;
+  width: 100%;
+  background-color: #333333; 
+  border-bottom: 3px solid #000000; /* Bordes del viejo windows */
+  padding: 5px 0;
+}
+
+.btn {
+  flex: 1;
+  height: 30px;
+  border: 2px solid #000000; /* Borde NEGRO */
+  font-size: 14px;
+  font-family: "Courier New", Courier, monospace; /* Pixelado */
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  color: #ffffff; /* White text for contrast */
+  background: linear-gradient(180deg, #b3b3b3, #808080); /* Gradiente */
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #666666; /* Efectito */
+  transition: all 0.2s ease;
+  border-radius: 2px; 
+  margin: 0 2px;
+}
+
+.btn:hover {
+  background: linear-gradient(180deg, #808080, #b3b3b3); /* Reverse gradient on hover */
+  box-shadow: inset 2px 2px 0 #666666, inset -2px -2px 0 #ffffff; /* Inverted bevel */
+  transform: translateY(2px); /* Pressed-down effect */
+}
+
+.brown-btn {
+  background: linear-gradient(180deg, #999999, #666666); /* Darker gray gradient */
+}
+.brown-btn:hover {
+  background: linear-gradient(180deg, #666666, #999999);
+}
+
+.pink-btn {
+  background: linear-gradient(180deg, #8B0000, #4B0000); /* Dark red gradient */
+}
+.pink-btn:hover {
+  background: linear-gradient(180deg, #4B0000, #8B0000);
+}
+
+.vanilla-btn {
+  background: linear-gradient(180deg, #FF0000, #CC0000); /* Bright red gradient */
+}
+.vanilla-btn:hover {
+  background: linear-gradient(180deg, #CC0000, #FF0000);
+}
+
+        body {
+            background-image: url(website_lower_wallpaper.jpg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            /* ayuda a centrar */
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .content-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Fixed main content box to fit in grid layout */
+        #leftbox{
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 2px solid #1a1a1a;
+            width: 100%;
+            height: 540px;
+            padding: 20px;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 4px 8px rgb(0, 0, 0);
+            position: relative;
+        }
+
+        #leftbox::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 8px;
+            /* lo interno */
+            background: radial-gradient(circle at center, rgba(100, 100, 100, 0.1) 0%, transparent 70%); 
+            pointer-events: none;
+        }
+
+        /* CONTENEDOR GRID */
+        #all{
+            width: 1300px;
+            height: auto;
+            position: relative;
+            margin: 10px auto;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* Fixed left sidebar sizing */
+        #leftmost{
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        #leftmostbox{
+            border-radius: 10px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #leftmosttop{
+            border: 2px solid #E0E8CC;
+            background-color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #leftmostbottom{
+            border: 2px solid #E0E8CC;
+            background-color: white;
+            padding: 15px;
+            height: 273px;
+            box-sizing: border-box;
+        }
+
+        #leftmostbottom iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        /* Added styles for navigation links */
+        .buttn {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .buttn a {
+            color: #425757;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .buttn a:hover {
+            color: #8b0000;
+            text-decoration: underline;
+        }
+
+        /* Fixed center column to be flexible */
+        #left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #content h1 {
+            color: #e0e8cc;
+            font-family: "Courier New", Courier, monospace;
+            background-image: url("https://i.pinimg.com/736x/e4/5b/40/e45b404cbb7cc29adda7566dc935b4bb.jpg");
+            text-align: center;
+            margin: 20px 0;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0);
+        }
+
+        #content p1 {
+            color: #e0e8cc;
+            font-family: "Courier New", Courier, monospace;
+            background-image: white;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0); 
+        }
+
+        #content iframe {
+            width: 100%;
+            height: 400px;
+            border: 2px solid #666;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Fixed right sidebar to stack properly */
+        #right {
+            width: 240px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        #righttop {
+            width: 100%;
+        }
+
+        #righttopimg{
+            width: 100%;
+            height: 180px;
+            background-color: #a2d5d5;
+            border-radius: 10px;
+            border: 6px solid #E0E8CC;
+            background-image: url('https://i.pinimg.com/736x/20/3a/2c/203a2c3f239f1a668745126d96c09faa.jpg');
+            background-size: cover;
+            background-position: center;
+            object-fit: cover;
+            box-sizing: border-box;
+        }
+ 
+        #rightmiddle{
+            width: 100%;
+            height: 140px;
+            border: 6px solid #E0E8CC;
+            border-radius: 10px;
+            background-color: #fff;
+            padding: 10px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            box-sizing: border-box;
+        }
+
+        #rightmiddle iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+ 
+        #rightbottom{
+            width: 100%;
+            height: 200px;
+            border: 6px solid #E0E8CC;
+            border-radius: 10px;
+            background-color: #fff;
+            padding: 15px;
+            color: #425757;
+            font-size: 14px;
+            text-align: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+ 
+        #rightbottom h1{
+            margin: 0 0 10px 0;
+            border-bottom: 2px dotted #F0E2CE;
+            color: #CCB89F;
+            text-align: right;
+            font-weight: normal;
+            font-size: 20px;
+        }
+
+        /* Added music player styles */
+        #musicplayer {
+            color: #baa284;
+            font-size: 12px;
+        }
+
+        .songtitle {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .controls {
+            margin: 10px auto;
+            width: 100%;
+        }
+
+        .controls td {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .controls i {
+            margin: 5px;
+            color: #baa284;
+        }
+
+        .seeking {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 10px 0;
+            font-size: 10px;
+        }
+
+        .seek_slider {
+            flex: 1;
+            height: 4px;
+        }
+
+        /* Added credit styles */
+        #credit {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 12px;
+        }
+
+        #credit a {
+            color: #e0e8cc;
+            text-decoration: none;
+        }
+
+        #credit a:hover {
+            text-decoration: underline;
+        }
+
+        /* Added responsive design for smaller screens */
+        @media (max-width: 1300px) {
+            #all {
+                width: 95%;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            #leftmost,
+            #right {
+                width: 100%;
+                max-width: 600px;
+            }
+
+            #left {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li>
+                <img src="website_logo.png" alt="logo">
+            </li>
+        </ul>
+    </nav>
+    <div class="buttons-container">
+        <button class="btn brown-btn" onclick="window.location.href='index_task_force_141.html'">HOME</button>
+        <button class="btn pink-btn" onclick="window.location.href='modern_warfare_2.html'">MODERN WARFARE 2</button>
+        <button class="btn vanilla-btn" onclick="window.location.href='modern_warfare_3.html'">MODERN WARFARE 3</button>
+    </div>
+
+    <!-- Restructured grid layout with three columns -->
+    <div id="all">
+        <!-- Left Sidebar -->
+        <div id="leftmost">
+            <div id="leftmostbox">
+                <div id="leftmosttop">
+                    <p style="font-size:0.9em; -webkit-text-stroke: 5px #BAA284;  paint-order: stroke fill;color: #F0E2CE;margin:2px"> Navigation </p>
+
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="/home" target="maincontainer">home</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"> <a href="/about/" target="blank">about</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="/gallery/ocs" target="blank">ocs</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="/gallery/index" target="blank">art</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="/diary/diary" target="blank">diary</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="/library/home" target="blank">library</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="/links" target="blank">Links</a> </div>
+                    <div class="buttn"> <img src="/images/assets/plont.gif" style="height:15px;margin-top:-5px;"><a href="https://neocities.org/site/hgari" target="blank">profile</a> </div>
+                </div>
+
+                <div id="leftmostbottom">
+                    <p style="font-size:0.9em; -webkit-text-stroke: 5px #BAA284;  paint-order: stroke fill;color: #F0E2CE;margin:2px"> Updates</p>
+
+                    <iframe src="/updates" name="updates"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="left">
+            <div id="leftbox">
+                <div id="content">
+                    <h1> SIMON "GHOST" RILEY </h1>
+                    <p1> Simon Riley is... </p1>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div id="right">
+            <div id="righttop">
+                <div id="righttopimg"></div>
+            </div>
+
+            <div id="rightmiddle">
+                <iframe src="/log" name="log"></iframe>
+            </div>
+
+            <div id="rightbottom">
+                <center>
+                    <div id="musicplayer" class="center">
+                        <marquee><div class="songtitle">Ichiko Aoba</div></marquee>
+                        <table class="controls">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="prev-track" onclick="prevTrack();">
+                                            <i class="fas fa-backward"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="playpause-track" onclick="playpauseTrack();">
+                                            <i class="fas fa-play"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="next-track" onclick="nextTrack();">
+                                            <i class="fas fa-forward"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="seeking">
+                            <div class="current-time">0:00</div>
+                            <input type="range" min="1" max="100" value="1" class="seek_slider" onchange="seekTo()">
+                            <div class="total-duration">6:46</div>
+                        </div>
+                        <audio id="music" src="https://files.catbox.moe/f8etuz.mp3"></audio>
+                    </div>
+                    <img src="/images/assets/biscuitdiv2.gif" style="width:100%; max-width:185px; margin-top:10px;" alt="divider">
+                </center>
+            </div>
+        </div>
+    </div>
+
+    <div id="credit">
+        <a href="https://repth.neocities.org/index.html">©repth</a>
+    </div>
+
+    <script>
+      let isPlaying = false
+const music = document.getElementById("music")
+const playPauseBtn = document.querySelector(".playpause-track i")
+
+function playpauseTrack() {
+  if (!isPlaying) {
+    music.play()
+    isPlaying = true
+    playPauseBtn.classList.remove("fa-play")
+    playPauseBtn.classList.add("fa-pause")
+  } else {
+    music.pause()
+    isPlaying = false
+    playPauseBtn.classList.remove("fa-pause")
+    playPauseBtn.classList.add("fa-play")
+  }
+}
+
+function seekTo() {
+  const seekSlider = document.querySelector(".seek_slider")
+  const seekTo = music.duration * (seekSlider.value / 100)
+  music.currentTime = seekTo
+}
+
+function prevTrack() {
+  // Add your previous track logic here
+  music.currentTime = 0
+}
+
+function nextTrack() {
+  // Add your next track logic here
+  music.currentTime = 0
+}
+
+// Update seek slider as music plays
+music.addEventListener("timeupdate", () => {
+  const seekSlider = document.querySelector(".seek_slider")
+  const currentTime = document.querySelector(".current-time")
+
+  const currentMinutes = Math.floor(music.currentTime / 60)
+  const currentSeconds = Math.floor(music.currentTime % 60)
+  currentTime.textContent = `${currentMinutes}:${currentSeconds.toString().padStart(2, "0")}`
+
+  const progress = (music.currentTime / music.duration) * 100
+  seekSlider.value = progress
+})
+
+    </script>
+</body>
+</html>

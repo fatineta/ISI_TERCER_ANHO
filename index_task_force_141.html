@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK FORCE 141</title>
+    <style>
+nav {
+  background-size: cover;
+  background-image: url("task_141_wallpaper.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  padding: 3px 0;
+}
+
+/* Alguito de transparencia */
+nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+        ul {
+  list-style-type: none;
+  margin: 15px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; 
+        }
+
+        ul img {
+  max-width: 500px;
+  height: auto;
+  display: inline-block;
+  filter:  drop-shadow(0 3px 6px rgb(0, 0, 0));
+        }
+
+.buttons-container {
+  display: flex;
+  width: 100%;
+  background-color: #333333; 
+  border-bottom: 3px solid #000000; /* Bordes del viejo windows */
+  padding: 5px 0;
+}
+
+.btn {
+  flex: 1;
+  height: 30px;
+  border: 2px solid #000000; /* Borde NEGRO */
+  font-size: 14px;
+  font-family: "Courier New", Courier, monospace; /* Pixelado */
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  color: #ffffff; /* White text for contrast */
+  background: linear-gradient(180deg, #b3b3b3, #808080); /* Gradiente */
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #666666; /* Efectito */
+  transition: all 0.2s ease;
+  border-radius: 2px; 
+  margin: 0 2px;
+}
+
+.btn:hover {
+  background: linear-gradient(180deg, #808080, #b3b3b3); /* Reverse gradient on hover */
+  box-shadow: inset 2px 2px 0 #666666, inset -2px -2px 0 #ffffff; /* Inverted bevel */
+  transform: translateY(2px); /* Pressed-down effect */
+}
+
+.brown-btn {
+  background: linear-gradient(180deg, #999999, #666666); /* Darker gray gradient */
+}
+.brown-btn:hover {
+  background: linear-gradient(180deg, #666666, #999999);
+}
+
+.pink-btn {
+  background: linear-gradient(180deg, #8B0000, #4B0000); /* Dark red gradient */
+}
+.pink-btn:hover {
+  background: linear-gradient(180deg, #4B0000, #8B0000);
+}
+
+.vanilla-btn {
+  background: linear-gradient(180deg, #FF0000, #CC0000); /* Bright red gradient */
+}
+.vanilla-btn:hover {
+  background: linear-gradient(180deg, #CC0000, #FF0000);
+}
+
+        body {
+            background-image: url(website_lower_wallpaper.jpg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin: 90px auto;
+        }
+
+        .image-container {
+            padding: 0.2em;
+            position: relative;
+            width: 200px;
+            height: 300px;
+            border-radius: 80px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease-in-out;
+            transform: scale(1);
+        }
+
+        .image-container:hover {
+            transform: scale(1.20);
+        }
+
+        @property --angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        .image-container::before,
+        .image-container::after {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            background-image: conic-gradient(from var(--angle), #8B0000, #4B0000, #FF0000, #CC0000, transparent 90%);
+            border-radius: 15px;
+            padding: 2px;
+            z-index: -1;
+            animation: spin 3s linear infinite;
+            opacity: 0;
+        }
+
+        .image-container::before {
+            filter: blur(1.5rem);
+        }
+
+        .image-container:hover::before {
+            opacity: 0.5;
+        }
+
+        .image-container:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes spin {
+            from {
+                --angle: 0deg;
+            }
+            to {
+                --angle: 360deg;
+            }
+        }
+
+        .mw23_presentation_image {
+            max-width: 100%;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgb(0, 0, 0);
+        }
+
+        .image-container:hover .mw23_presentation_image {
+            filter: grayscale(0);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li>
+                <img src="website_logo.png" alt="logo">
+            </li>
+        </ul>
+    </nav>
+    <div class="buttons-container">
+        <button class="btn brown-btn" onclick="window.location.href='index_task_force_141.html'">HOME</button>
+        <button class="btn pink-btn" onclick="window.location.href='modern_warfare_2.html'">MODERN WARFARE 2</button>
+        <button class="btn vanilla-btn" onclick="window.location.href='modern_warfare_3.html'">MODERN WARFARE 3</button>
+    </div>
+
+    <div class="image-gallery">
+        <div class="image-container">
+            <a href="ghost_presentation.html"><img src="ghost_presentation_image.jpg" alt="Simon Ghost Riley" class="mw23_presentation_image"></a>
+        </div>
+        <div class="image-container">
+            <img src="soap_presentation_image.jpg" alt="John Soap MacTavish" class="mw23_presentation_image">
+        </div>
+        <div class="image-container">
+            <img src="gaz_presentation_image.jpg" alt="Kyle Gaz Garrick" class="mw23_presentation_image">
+        </div>
+        <div class="image-container">
+            <img src="price_presentation_image.jpg" alt="John Price" class="mw23_presentation_image">
+        </div>
+    </div>
+</body>
+</html>

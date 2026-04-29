@@ -1,0 +1,163 @@
+</head>
+<body>
+    <nav>
+        <ul>
+            <li>
+                <img src="website_logo.png" alt="logo">
+            </li>
+        </ul>
+    </nav>
+    
+    <div class="buttons-container">
+        <button class="btn brown-btn">★ wishes</button>
+        <button class="btn pink-btn">ㅤplaylist ♥︎</button>
+        <button class="btn vanilla-btn">feels.ᐟ.ᐟ愛</button>
+    </div>
+
+    <!-- New container for side-by-side images -->
+    <div class="images-left-container">
+        <img src="tears_ricochet.png" alt="My Tears Ricochet" class="ricochet-image">
+        <img src="sawako_to.png" alt="With Sawako" class="sawako_to-image">
+    </div>
+
+    <img src="happiest_day.png" alt="Happiest Day" class="happiest_day-image">
+</body>
+
+<style>
+nav {
+  background-image: url('https://i.pinimg.com/1200x/b1/03/f5/b103f50d90759da98ebbe6e6c7e5d62e.jpg'); 
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  padding: 3px 0;
+}
+
+/* Alguito de transparencia */
+nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1); /* Adjust opacity as needed */
+  z-index: -1;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; 
+}
+
+ul img {
+  max-width: 650px;
+  height: auto;
+  display: inline-block;
+  filter:  drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+body {
+  background-image: url(https://i.pinimg.com/736x/d6/ed/fe/d6edfee3b35e3c2aa091c9dce4a571a9.jpg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+}
+
+.buttons-container {
+  display: flex;
+  width: 100%;
+  background-color: #ffffff; /* You can also make this an image if you want */
+}
+
+.btn {
+  flex: 1;
+  height: 25px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: lowercase;
+  border-radius: 0;
+}
+
+.brown-btn {
+  background-color: #D2B48C;
+  color: #8B4513;
+}
+
+.pink-btn {
+  background-color: #FFD1DC;
+  color: #FF69B4;
+}
+
+.vanilla-btn {
+  background-color: #F3E5AB;
+  color: #DAA520;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.00);
+}
+
+/* Add this to your existing CSS */
+.images-left-container {
+    display: flex;
+    justify-content: flex-start; /* Aligns images to the left */
+    align-items: center; /* Vertically centers the images */
+    margin: 20px 0 40px 20px; /* Matches your existing margins */
+}
+
+/* Update existing image styles to avoid conflicts */
+.ricochet-image {
+    max-width: 340px; /* Keep your existing size */
+    height: auto;
+    transform: rotate(-5deg);
+    transition: transform 0.3s ease;
+    margin-right: 20px; /* Space between the two images */
+}
+
+.ricochet-image:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+.sawako_to-image {
+    max-width: 150px; /* Keep your existing size */
+    height: auto;
+    transform: rotate(5deg);
+    transition: transform 0.3s ease;
+}
+
+.sawako_to-image:hover {
+    transform: rotate(3deg) scale(1.05);
+}
+
+/* Remove the .images-left-container::after rule since it's not needed with Flexbox */
+.images-left-container::after {
+    content: none; /* Override the previous float-based clear */
+}
+
+/* Keep your existing styles for happiest_day-image and other elements */
+.happiest_day-image {
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 20px 20px 20px auto;
+    transform: rotate(5deg);
+    transition: transform 0.3s ease;
+}
+
+.happiest_day-image:hover {
+    transform: rotate(3deg) scale(1.05);
+}
+
+</style>
